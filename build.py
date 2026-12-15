@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds the six pages from one shared template. Run: python3 build.py"""
+import hashlib
 from html import escape
 from pathlib import Path
 
@@ -154,6 +155,11 @@ def request_form():
 <p class="meta">Your request is delivered by Web3Forms, a form-to-email service.</p>''')
 
 
+def version(name):
+    """A short content hash, so browsers fetch a changed file instead of a saved copy."""
+    return hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()[:8]
+
+
 def page(file, title, lede, braille_text, description, content, parents=()):
     current = ' aria-current="page"'
     section_current = ' aria-current="true"'  # marks the section you are in
@@ -184,13 +190,17 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={version("styles.css")}">
+<script src="theme.js?v={version("theme.js")}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="wrap">
+<div class="topbar">
 <nav class="site-nav" aria-label="Site"><ul>{nav}</ul></nav>
+<button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+</div>
 {braille(braille_text)}
 {intro}
 </div>
