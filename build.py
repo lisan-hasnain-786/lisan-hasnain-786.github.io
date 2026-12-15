@@ -11,7 +11,7 @@ PATENT_1 = "https://patents.google.com/patent/US11640769B2/en"
 PATENT_2 = "https://patents.google.com/patent/US11915607B2/en"
 # Web3Forms access key. It is designed to be public; messages go to the email it was created with.
 # The contact form is left out of the site while this is empty.
-FORM_KEY = ""
+FORM_KEY = "a4d5ace0-a539-498b-9c13-bc4df4f14e27"
 
 PAGES = [  # file, nav label
     ("index.html", "Home"),
