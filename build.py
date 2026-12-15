@@ -140,9 +140,9 @@ def request_form():
 <fieldset>
 <legend>What should I test?</legend>
 <label class="choice"><input type="radio" name="product" value="Website" required> Website</label>
-<label class="choice"><input type="radio" name="product" value="Mobile app"> Mobile app</label>
-<label class="choice"><input type="radio" name="product" value="Desktop app"> Desktop app</label>
-<label class="choice"><input type="radio" name="product" value="More than one"> More than one</label>
+<label class="choice"><input type="radio" name="product" value="Mobile app" required> Mobile app</label>
+<label class="choice"><input type="radio" name="product" value="Desktop app" required> Desktop app</label>
+<label class="choice"><input type="radio" name="product" value="More than one" required> More than one</label>
 </fieldset>
 <label for="address">Web address or app name</label>
 <input id="address" name="address" type="text" required>
