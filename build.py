@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the six pages from one shared template. Run: python3 build.py"""
 import hashlib
+import re
 from html import escape
 from pathlib import Path
 
@@ -177,6 +178,9 @@ def page(file, title, lede, braille_text, description, content, parents=()):
         intro = (f'<div class="intro"><div>{intro}</div>'
                  '<img class="portrait" src="images/lisan-hasnain.jpg" width="178" height="178" '
                  'alt="Lisan Hasnain smiling, wearing glasses, a gray suit jacket, a light blue shirt and a striped tie."></div>')
+    # Skip to the first heading in main. Skipping to <main> itself made TalkBack read it all at once.
+    heading = re.search(r'<h2 id="([^"]+)"', content)
+    start = heading.group(1) if heading else "main"
     url = SITE + ("" if file == "index.html" else file)
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -194,7 +198,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <script src="theme.js?v={version("theme.js")}"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#{start}">Skip to main content</a>
 <header class="site-header">
 <div class="wrap">
 <div class="topbar">
