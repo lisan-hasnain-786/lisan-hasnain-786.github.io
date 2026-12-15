@@ -183,7 +183,7 @@ page("experience.html", "Experience",
               "<p>Researched accessible ways to teach coding to deafblind elementary students at Metro Deaf School.</p>"),
              ("March 2020 to August 2024", "Developer Intern", "Innovation and Technology Services",
               "<p>Tested the university mobile app, faculty Canvas sites and web applications, and gave developers accessibility feedback.</p>"),
-             ("September 2019 to August 2024", "Help Desk Student Worker", "Information Technology",
+             ("September 2019 to March 2020", "Help Desk Student Worker", "Information Technology",
               "<p>Helped students with hardware and software by phone, email and in person, managed lab computers and helped build a campus hardware database.</p>"),
          ])),
          section("earlier", "Earlier roles", timeline([
