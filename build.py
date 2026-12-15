@@ -110,8 +110,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
         for f in ("index.html", *parents):
             crumbs.append(f'<li><a href="{f}">{LABEL[f]}</a></li>')
     crumbs.append(f'<li><span aria-current="page">{LABEL[file]}</span></li>')
-    doc_title = ("Lisan Hasnain, digital accessibility specialist" if file == "index.html"
-                 else f"{LABEL[file]} – Lisan Hasnain")
+    doc_title = f"{LABEL[file]} | Lisan Hasnain"
     url = SITE + ("" if file == "index.html" else file)
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -253,8 +252,10 @@ page("education.html", "Education",
                      "Test Accessibility Design with WAVE, Coursera, January 2024") + "</div>"),
          section("venture", "BraillEazy",
                  "<p>I was chief accessibility officer of BraillEazy, a student start-up designing a smartphone case for learning and using braille. In 2020 the team reached the top five at the Fowler Global Social Innovation Challenge, winning the Most Socially Innovative Award and an Audience Choice Award.</p>"
-                 '<p>Our work led to <a href="projects.html#patents">two US patents for a modular braille display</a>.</p>'
-                 '<p><a href="https://news.stthomas.edu/st-thomas-team-places-in-top-five-at-fowler-global-social-innovation-challenge-finals/">Read the St. Thomas news story about BraillEazy</a></p>'),
+                 '<ul>'
+                 '<li><a href="https://news.stthomas.edu/st-thomas-team-places-in-top-five-at-fowler-global-social-innovation-challenge-finals/">Read the St. Thomas news story about BraillEazy</a></li>'
+                 '<li><a href="projects.html#patents">Read about the two US patents that came from our work</a></li>'
+                 '</ul>'),
          section("lead", "Leadership and volunteering",
                  '<div class="prose">' + ul(
                      "National Society of Black Engineers: vice president, previously secretary",
