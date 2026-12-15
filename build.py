@@ -190,7 +190,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="wrap">
-<nav class="site-nav" aria-label="Main"><ul>{nav}</ul></nav>
+<nav class="site-nav" aria-label="Site"><ul>{nav}</ul></nav>
 {braille(braille_text)}
 {intro}
 </div>
