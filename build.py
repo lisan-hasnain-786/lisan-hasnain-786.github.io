@@ -48,6 +48,22 @@ def braille(text):
             f'height="35" aria-hidden="true" focusable="false">{"".join(cells)}</svg>')
 
 
+def braille_display():
+    """Writes an original drawing of a refreshable braille display, with pins spelling 'braille'."""
+    cells = []
+    for i, ch in enumerate("braille"):
+        x = 30 + i * 44
+        cells.append(f'<rect x="{x - 8}" y="22" width="34" height="56" rx="6" fill="#0d1424"/>')
+        for n in range(1, 7):
+            cx, cy = x + (18 if n > 3 else 0), 34 + ((n - 1) % 3) * 16
+            up = str(n) in DOTS[ch]
+            cells.append(f'<circle cx="{cx}" cy="{cy}" r="{6 if up else 3}" fill="{"#ffc233" if up else "#3a4a70"}"/>')
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" width="320" height="100">'
+           '<rect width="320" height="100" rx="14" fill="#14213d" stroke="#66728c" stroke-width="2"/>'
+           + "".join(cells) + "</svg>\n")
+    Path(__file__).with_name("images").joinpath("braille-display.svg").write_text(svg, encoding="utf-8")
+
+
 def section(ident, heading, body, cls=""):
     attr = f' class="{cls}"' if cls else ""
     return (f'<section aria-labelledby="{ident}"{attr}>\n'
@@ -111,6 +127,11 @@ def page(file, title, lede, braille_text, description, content, parents=()):
             crumbs.append(f'<li><a href="{f}">{LABEL[f]}</a></li>')
     crumbs.append(f'<li><span aria-current="page">{LABEL[file]}</span></li>')
     doc_title = f"{LABEL[file]} | Lisan Hasnain"
+    intro = f'<h1>{title}</h1>\n<p class="lede">{lede}</p>'
+    if file == "index.html":
+        intro = (f'<div class="intro"><div>{intro}</div>'
+                 '<img class="portrait" src="images/lisan-hasnain.jpg" width="178" height="178" '
+                 'alt="Lisan Hasnain smiling, wearing glasses, a gray suit jacket, a light blue shirt and a striped tie."></div>')
     url = SITE + ("" if file == "index.html" else file)
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -132,8 +153,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <div class="wrap">
 <nav class="site-nav" aria-label="Main"><ul>{nav}</ul></nav>
 {braille(braille_text)}
-<h1>{title}</h1>
-<p class="lede">{lede}</p>
+{intro}
 </div>
 </header>
 <nav class="breadcrumb" aria-label="breadcrumb"><div class="wrap"><ol>{"".join(crumbs)}</ol></div></nav>
@@ -159,12 +179,16 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 
 
 # ---------- Home ----------
+braille_display()
 page("index.html", "Lisan Hasnain",
      "I’m a digital accessibility specialist. I test websites and apps with the screen readers people actually use, and help teams fix what blocks them.",
      "lisan hasnain",
      "Portfolio of Lisan Hasnain, a CPACC-certified digital accessibility specialist at Siteimprove.",
      "\n".join([
-         section("patent", "Patented: a modular braille display", PATENT_INTRO + patents()),
+         section("patent", "Patented: a modular braille display",
+                 '<img class="illustration" src="images/braille-display.svg" width="320" height="100" '
+                 'alt="Drawing of a braille display: seven cells with raised pins that spell the word braille.">'
+                 + PATENT_INTRO + patents()),
          section("now", "What I do now",
                  "<p>I’m a Digital Accessibility Specialist at Siteimprove, where I’ve worked since September 2024. I audit customer websites against WCAG, Section 508 and the ADA, combining manual screen reader testing with automated testing and remediation advice. That work has included customers in education, healthcare and local government.</p>"
                  '<p>I hold the Certified Professional in Accessibility Core Competencies (CPACC) credential from the International Association of Accessibility Professionals. <a href="experience.html">Read my full work history</a>.</p>'),
