@@ -22,6 +22,7 @@ PAGES = [  # file, nav label
     ("speech.html", "Commencement speech"),
 ]
 LABEL = dict(PAGES)
+LABEL["contact.html"] = "Contact"  # linked from the footer, not the main navigation
 
 # Uncontracted braille: raised dot numbers for each letter.
 DOTS = dict(zip("abcdefghijklmnopqrstuvwxyz", (
@@ -81,12 +82,12 @@ PATENT_INTRO = ("<p>I’m a named inventor, with Abenezer Ayana and Mahamud Huss
 def contact():
     if not FORM_KEY:
         return ""
-    return section("contact", "Contact me", f'''<p id="sent" class="sent" tabindex="-1">Thank you. Your message was sent.</p>
+    return section("contact", "Send me a message", f'''<p id="sent" class="sent" tabindex="-1">Thank you. Your message was sent.</p>
 <p>All fields are required.</p>
 <form class="contact" action="https://api.web3forms.com/submit" method="post">
 <input type="hidden" name="access_key" value="{FORM_KEY}">
 <input type="hidden" name="subject" value="Message from your portfolio">
-<input type="hidden" name="redirect" value="{SITE}index.html#sent">
+<input type="hidden" name="redirect" value="{SITE}contact.html#sent">
 <input type="checkbox" name="botcheck" hidden>
 <label for="name">Your name</label>
 <input id="name" name="name" type="text" autocomplete="name" required>
@@ -142,8 +143,9 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 </main>
 <footer class="site-footer">
 <div class="wrap">
-<nav aria-label="Profiles">
+<nav aria-label="Contact and profiles">
 <ul>
+<li><a href="contact.html"{current if file == "contact.html" else ""}>Contact me</a></li>
 <li><a href="{LINKEDIN}">Lisan Hasnain on LinkedIn</a></li>
 <li><a href="{GITHUB}">Lisan Hasnain on GitHub</a></li>
 </ul>
@@ -177,7 +179,6 @@ page("index.html", "Lisan Hasnain",
                  '<li><h3><a href="projects.html">Projects</a></h3><p>What I’m building now, including an iPhone mirror for VoiceOver users, plus released Mac, Windows, Android and browser tools.</p></li>'
                  '<li><h3><a href="speaking.html">Speaking</a></h3><p>Conference sessions on CAPTCHAs and on fixing WCAG failures first.</p></li>'
                  '</ul>'),
-         contact(),
      ]))
 
 # ---------- Experience ----------
@@ -413,3 +414,10 @@ page("speech.html", "I saw nothing but beauty",
                  "<p>The section headings were added to make the transcript easier to move through. They are not part of the speech.</p>" + transcript),
      ]),
      parents=("speaking.html",))
+
+# ---------- Contact ----------
+page("contact.html", "Contact me",
+     "Questions about accessibility testing, speaking or my projects? Send me a message.",
+     "contact",
+     "Send a message to Lisan Hasnain.",
+     contact())

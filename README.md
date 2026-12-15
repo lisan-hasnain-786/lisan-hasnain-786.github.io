@@ -1,6 +1,6 @@
 # Lisan Hasnain's portfolio
 
-The source of https://lisan-hasnain-786.github.io/ : six static pages about my work in digital accessibility.
+The source of https://lisan-hasnain-786.github.io/ : six main pages and a contact page about my work in digital accessibility.
 
 ## Editing
 
@@ -17,5 +17,5 @@ reflow at 320 pixels and a full transcript for the video. The YouTube captions a
 
 ## Contact form
 
-Set `FORM_KEY` in `build.py` to a [Web3Forms](https://web3forms.com) access key, then rebuild. The form appears at the
-end of the home page. Leave it empty to hide the form.
+Set `FORM_KEY` in `build.py` to a [Web3Forms](https://web3forms.com) access key, then rebuild. The form is on
+`contact.html`, linked from the footer. Leave it empty to hide the form.
