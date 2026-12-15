@@ -58,8 +58,8 @@ def braille_display():
             cx, cy = x + (18 if n > 3 else 0), 34 + ((n - 1) % 3) * 16
             up = str(n) in DOTS[ch]
             cells.append(f'<circle cx="{cx}" cy="{cy}" r="{6 if up else 3}" fill="{"#ffc233" if up else "#3a4a70"}"/>')
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" width="320" height="100">'
-           '<rect width="320" height="100" rx="14" fill="#14213d" stroke="#66728c" stroke-width="2"/>'
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 100" width="342" height="100">'
+           '<rect x="1" y="1" width="340" height="98" rx="14" fill="#14213d" stroke="#66728c" stroke-width="2"/>'
            + "".join(cells) + "</svg>\n")
     Path(__file__).with_name("images").joinpath("braille-display.svg").write_text(svg, encoding="utf-8")
 
@@ -186,7 +186,7 @@ page("index.html", "Lisan Hasnain",
      "Portfolio of Lisan Hasnain, a CPACC-certified digital accessibility specialist at Siteimprove.",
      "\n".join([
          section("patent", "Patented: a modular braille display",
-                 '<img class="illustration" src="images/braille-display.svg" width="320" height="100" '
+                 '<img class="illustration" src="images/braille-display.svg" width="342" height="100" '
                  'alt="Drawing of a braille display: seven cells with raised pins that spell the word braille.">'
                  + PATENT_INTRO + patents()),
          section("now", "What I do now",
