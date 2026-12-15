@@ -9,6 +9,9 @@ SITE = "https://lisan-hasnain-786.github.io/"
 VIDEO_ID = "AwBMaqPS6eI"
 PATENT_1 = "https://patents.google.com/patent/US11640769B2/en"
 PATENT_2 = "https://patents.google.com/patent/US11915607B2/en"
+# Web3Forms access key. It is designed to be public; messages go to the email it was created with.
+# The contact form is left out of the site while this is empty.
+FORM_KEY = ""
 
 PAGES = [  # file, nav label
     ("index.html", "Home"),
@@ -75,6 +78,27 @@ PATENT_INTRO = ("<p>I’m a named inventor, with Abenezer Ayana and Mahamud Huss
                 "Ours drives the pins with small electromagnets, and was designed to be affordable and easy to service.</p>")
 
 
+def contact():
+    if not FORM_KEY:
+        return ""
+    return section("contact", "Contact me", f'''<p id="sent" class="sent" tabindex="-1">Thank you. Your message was sent.</p>
+<p>All fields are required.</p>
+<form class="contact" action="https://api.web3forms.com/submit" method="post">
+<input type="hidden" name="access_key" value="{FORM_KEY}">
+<input type="hidden" name="subject" value="Message from your portfolio">
+<input type="hidden" name="redirect" value="{SITE}index.html#sent">
+<input type="checkbox" name="botcheck" hidden>
+<label for="name">Your name</label>
+<input id="name" name="name" type="text" autocomplete="name" required>
+<label for="email">Your email address</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label for="message">Message</label>
+<textarea id="message" name="message" rows="6" required></textarea>
+<button type="submit">Send message</button>
+</form>
+<p class="meta">Your message is delivered by Web3Forms, a form-to-email service.</p>''')
+
+
 def page(file, title, lede, braille_text, description, content, parents=()):
     current = ' aria-current="page"'
     nav = "".join(
@@ -112,7 +136,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <p class="lede">{lede}</p>
 </div>
 </header>
-<nav class="breadcrumb" aria-label="Breadcrumb"><div class="wrap"><ol>{"".join(crumbs)}</ol></div></nav>
+<nav class="breadcrumb" aria-label="breadcrumb"><div class="wrap"><ol>{"".join(crumbs)}</ol></div></nav>
 <main id="main" tabindex="-1" class="wrap">
 {content}
 </main>
@@ -153,6 +177,7 @@ page("index.html", "Lisan Hasnain",
                  '<li><h3><a href="projects.html">Projects</a></h3><p>What I’m building now, including an iPhone mirror for VoiceOver users, plus released Mac, Windows, Android and browser tools.</p></li>'
                  '<li><h3><a href="speaking.html">Speaking</a></h3><p>Conference sessions on CAPTCHAs and on fixing WCAG failures first.</p></li>'
                  '</ul>'),
+         contact(),
      ]))
 
 # ---------- Experience ----------

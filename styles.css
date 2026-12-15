@@ -96,6 +96,20 @@ p { margin: 0 0 1rem; }
 .transcript { background: var(--surface); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.5rem clamp(1rem, 4vw, 2.5rem) 1.5rem; margin-top: 1rem; }
 .transcript h3 { margin-top: 2rem; }
 
+.contact { display: grid; gap: 0.35rem; max-width: 34rem; margin-bottom: 1rem; }
+.contact label { font-weight: 700; margin-top: 0.75rem; }
+.contact input, .contact textarea {
+  font: inherit; color: var(--ink); background: var(--surface);
+  border: 2px solid var(--line); border-radius: 0.35rem; padding: 0.6rem 0.75rem; width: 100%;
+}
+.contact button {
+  justify-self: start; margin-top: 1rem; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
+  border-radius: 0.35rem; padding: 0.7rem 1.5rem; min-height: 2.75rem;
+}
+.sent { display: none; font-weight: 700; border-left: 0.35rem solid var(--link); padding-left: 0.75rem; }
+.sent:target { display: block; }
+
 .site-footer { background: var(--band); color: var(--band-ink); padding-block: 2rem; }
 .site-footer a { color: var(--band-ink); display: inline-block; padding-block: 0.5rem; }
 .site-footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-weight: 700; }
