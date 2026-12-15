@@ -1,6 +1,6 @@
 # Lisan Hasnain's portfolio
 
-The source of https://lisan-hasnain-786.github.io/ : six main pages and a contact page about my work in digital accessibility.
+The source of https://lisan-hasnain-786.github.io/ : seven main pages, plus contact and testing request pages about my work in digital accessibility.
 
 ## Editing
 

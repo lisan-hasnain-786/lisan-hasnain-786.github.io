@@ -16,13 +16,16 @@ FORM_KEY = "a4d5ace0-a539-498b-9c13-bc4df4f14e27"
 PAGES = [  # file, nav label
     ("index.html", "Home"),
     ("experience.html", "Experience"),
+    ("testing.html", "Accessibility testing"),
     ("education.html", "Education"),
     ("projects.html", "Projects"),
     ("speaking.html", "Speaking"),
     ("speech.html", "Commencement speech"),
 ]
 LABEL = dict(PAGES)
-LABEL["contact.html"] = "Contact"  # linked from the footer, not the main navigation
+# Linked from the footer, not the main navigation.
+LABEL["contact.html"] = "Contact"
+LABEL["request.html"] = "Request testing"
 
 # Uncontracted braille: raised dot numbers for each letter.
 DOTS = dict(zip("abcdefghijklmnopqrstuvwxyz", (
@@ -116,6 +119,40 @@ def contact():
 <p class="meta">Your message is delivered by Web3Forms, a form-to-email service.</p>''')
 
 
+def request_form():
+    if not FORM_KEY:
+        return ""
+    return section("request", "Tell me what you need tested", f'''<p id="sent" class="sent" tabindex="-1">Thank you. Your request was sent.</p>
+<p>Fill in every field except the ones marked optional. Please don’t include passwords or private information.</p>
+<form class="contact" action="https://api.web3forms.com/submit" method="post">
+<input type="hidden" name="access_key" value="{FORM_KEY}">
+<input type="hidden" name="subject" value="Accessibility testing request">
+<input type="hidden" name="redirect" value="{SITE}request.html#sent">
+<input type="checkbox" name="botcheck" hidden>
+<label for="name">Your name</label>
+<input id="name" name="name" type="text" autocomplete="name" required>
+<label for="email">Your email address</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label for="organization">Organization (optional)</label>
+<input id="organization" name="organization" type="text" autocomplete="organization">
+<fieldset>
+<legend>What should I test?</legend>
+<label class="choice"><input type="radio" name="product" value="Website" required> Website</label>
+<label class="choice"><input type="radio" name="product" value="Mobile app"> Mobile app</label>
+<label class="choice"><input type="radio" name="product" value="Desktop app"> Desktop app</label>
+<label class="choice"><input type="radio" name="product" value="More than one"> More than one</label>
+</fieldset>
+<label for="address">Web address or app name</label>
+<input id="address" name="address" type="text" required>
+<label for="message">What would you like checked?</label>
+<textarea id="message" name="message" rows="6" required></textarea>
+<label for="deadline">When do you need results? (optional)</label>
+<input id="deadline" name="deadline" type="text">
+<button type="submit">Send request</button>
+</form>
+<p class="meta">Your request is delivered by Web3Forms, a form-to-email service.</p>''')
+
+
 def page(file, title, lede, braille_text, description, content, parents=()):
     current = ' aria-current="page"'
     nav = "".join(
@@ -164,6 +201,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <div class="wrap">
 <nav aria-label="Contact and profiles">
 <ul>
+<li><a href="request.html"{current if file == "request.html" else ""}>Request accessibility testing</a></li>
 <li><a href="contact.html"{current if file == "contact.html" else ""}>Contact me</a></li>
 <li><a href="{LINKEDIN}">Lisan Hasnain on LinkedIn</a></li>
 <li><a href="{GITHUB}">Lisan Hasnain on GitHub</a></li>
@@ -446,3 +484,42 @@ page("contact.html", "Contact me",
      "contact",
      "Send a message to Lisan Hasnain.",
      contact())
+
+# ---------- Accessibility testing ----------
+page("testing.html", "Accessibility testing",
+     "How I’ve tested websites and apps, first at the University of St. Thomas and now at Siteimprove.",
+     "accessibility testing",
+     "Lisan Hasnain's accessibility testing experience at Siteimprove and the University of St. Thomas.",
+     "\n".join([
+         section("siteimprove", "At Siteimprove",
+                 '<p class="meta">Digital Accessibility Specialist, September 2024 to present</p><div class="prose">' + ul(
+                     "Audit customer websites against WCAG, Section 508 and the ADA.",
+                     "Test by hand with screen readers, alongside automated testing.",
+                     "Explain findings to clients and help them prioritize and fix barriers.",
+                     "Work with customers in education, healthcare and local government.") + "</div>"),
+         section("university", "At the University of St. Thomas",
+                 '<p class="meta">Developer Intern, Innovation and Technology Services, March 2020 to August 2024</p>'
+                 "<p>I started out beta testing a university app and was then hired to test more of the university’s digital platforms.</p>"
+                 '<div class="prose">' + ul(
+                     "Tested the university mobile app for accessibility and gave developers feedback.",
+                     "Reviewed Canvas sites created by faculty.",
+                     "Tested web applications built into the university website.",
+                     "Worked with web teams to fix the gaps I found.") + "</div>"),
+         section("method", "How I rank what I find",
+                 "<p>A long list of findings doesn’t help if people still can’t finish the task. I rank each one by what it does to the person using it.</p>"
+                 '<div class="prose">' + ul(
+                     "<strong>Blocker:</strong> someone can’t complete a key task with their assistive technology.",
+                     "<strong>Barrier:</strong> they can, but only with real difficulty or a workaround.",
+                     "<strong>Friction:</strong> the task works, but the experience is worse.",
+                     "<strong>Polish:</strong> a best practice that doesn’t change whether the task can be done.") + "</div>"),
+         section("ask", "Have something that needs testing?",
+                 '<p><a href="request.html">Request accessibility testing for your website or app</a>.</p>'),
+     ]))
+
+# ---------- Request testing ----------
+page("request.html", "Request accessibility testing",
+     "Want your website or app checked with a keyboard and screen reader? Tell me about it.",
+     "request testing",
+     "Ask Lisan Hasnain to test a website or app for accessibility.",
+     request_form(),
+     parents=("testing.html",))
