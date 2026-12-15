@@ -206,7 +206,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 </div>
 </header>
 <nav class="breadcrumb" aria-label="breadcrumb"><div class="wrap"><ol>{"".join(crumbs)}</ol></div></nav>
-<main id="main" tabindex="-1" class="wrap">
+<main id="main" class="wrap">
 {content}
 </main>
 <footer class="site-footer">
