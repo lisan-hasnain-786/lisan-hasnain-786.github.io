@@ -75,8 +75,8 @@ h1 { font-size: clamp(2.25rem, 7vw, 4.25rem); line-height: 1.05; font-weight: 80
   content: ""; width: 0.45rem; height: 0.45rem; margin-inline: 0.85rem;
   border: solid var(--muted); border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
-.breadcrumb a, .breadcrumb span { display: inline-block; padding-block: 0.7rem; }
-.breadcrumb [aria-current="page"] { font-weight: 700; }
+.breadcrumb a { display: inline-block; padding-block: 0.7rem; }
+.breadcrumb [aria-current="page"] { font-weight: 700; text-decoration: none; }
 
 main { padding-block: 1rem 3rem; display: block; }
 main:focus { outline: none; box-shadow: none; }

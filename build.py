@@ -164,7 +164,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
     if file != "index.html":
         for f in ("index.html", *parents):
             crumbs.append(f'<li><a href="{f}">{LABEL[f]}</a></li>')
-    crumbs.append(f'<li><span aria-current="page">{LABEL[file]}</span></li>')
+    crumbs.append(f'<li><a href="{file}" aria-current="page">{LABEL[file]}</a></li>')
     doc_title = f"{LABEL[file]} | Lisan Hasnain"
     intro = f'<h1>{title}</h1>\n<p class="lede">{lede}</p>'
     if file == "index.html":
