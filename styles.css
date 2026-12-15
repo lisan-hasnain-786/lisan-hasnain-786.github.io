@@ -52,7 +52,7 @@ a:hover { text-decoration-thickness: 0.18em; }
 .site-header a { color: var(--band-ink); }
 .site-nav ul { list-style: none; margin: 0 0 2.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .site-nav a { display: inline-block; padding-block: 0.6rem; }
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   font-weight: 800; text-decoration-color: var(--pin);
   text-decoration-thickness: 0.25em; text-underline-offset: 0.45em;
 }
@@ -128,7 +128,7 @@ p { margin: 0 0 1rem; }
 @media (forced-colors: active) {
   .braille .up { fill: CanvasText; }
   .braille .down { fill: none; }
-  .site-nav a[aria-current="page"] { text-decoration-color: LinkText; }
+  .site-nav a[aria-current] { text-decoration-color: LinkText; }
 }
 @media print {
   .site-nav, .breadcrumb, .video, .skip { display: none; }
