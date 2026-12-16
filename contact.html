@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=090b1b92">
-<script src="theme.js?v=ae91c7f2"></script>
+<link rel="stylesheet" href="styles.css?v=d545de40">
+<script src="theme.js?v=c03f9da2"></script>
 </head>
 <body>
 <a class="skip" href="#contact">Skip to main content</a>
@@ -34,21 +34,21 @@
 <section aria-labelledby="contact">
 <h2 id="contact">Send me a message</h2>
 <p id="sent" class="sent" tabindex="-1">Thank you. Your message was sent.</p>
-<p>All fields are required.</p>
 <form class="contact" action="https://forms.lisanhasnain.com/" method="post">
 <input type="hidden" name="form" value="contact">
 <input type="checkbox" name="botcheck" hidden>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGyDMBj570_xL21k"></div>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <noscript><p>Sending this form needs JavaScript. You can reach me on LinkedIn instead.</p></noscript>
-<label for="name">Your name</label>
-<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" required>
-<label for="email">Your email address</label>
-<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as name@example.com" required>
-<label for="message">Message</label>
-<textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+<label for="name">Your name (required)</label>
+<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" data-empty="Your name is empty. Enter your name." required>
+<label for="email">Your email address (required)</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as name@example.com" data-empty="Your email address is empty. Enter your email address." data-invalid="Your email address is not complete. Use the full form, such as name@example.com." required>
+<label for="message">Message (required)</label>
+<textarea id="message" name="message" rows="6" maxlength="5000" data-empty="Message is empty. Write your message." required></textarea>
 <button type="submit">Send message</button>
 </form>
+<script src="forms.js?v=d0c6bbe8" defer></script>
 <p class="meta">An invisible Cloudflare Turnstile check protects this form from spam. Read the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</p>
 </section>
 </main>

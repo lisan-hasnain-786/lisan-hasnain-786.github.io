@@ -36,6 +36,18 @@
     });
   });
 
+  // CSS cannot tell that focus is inside the video player, so mark its box for the focus ring.
+  window.addEventListener("blur", function () {
+    setTimeout(function () {
+      var box = document.activeElement && document.activeElement.closest(".video");
+      if (box) box.classList.add("has-focus");
+    });
+  });
+  window.addEventListener("focus", function () {
+    var box = document.querySelector(".video.has-focus");
+    if (box) box.classList.remove("has-focus");
+  });
+
   system.addEventListener("change", sync);
   // Coming back with the Back button can restore an older copy of the page.
   window.addEventListener("pageshow", function () { load(); sync(); });
