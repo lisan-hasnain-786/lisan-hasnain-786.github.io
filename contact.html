@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=5eb8685d">
-<script src="theme.js?v=c03f9da2"></script>
+<link rel="stylesheet" href="styles.css?v=a22c95ce">
+<script src="theme.js?v=9abae4c9"></script>
 </head>
 <body>
 <a class="skip" href="#title">Skip to main content</a>
@@ -30,7 +30,7 @@
 <div class="site-header title-band">
 <div class="wrap">
 <svg class="braille" viewBox="0 0 174 28" width="218" height="35" aria-hidden="true" focusable="false"><circle class="up" cx="4" cy="4" r="3.6"/><circle class="down" cx="4" cy="14" r="1.6"/><circle class="down" cx="4" cy="24" r="1.6"/><circle class="up" cx="14" cy="4" r="3.6"/><circle class="down" cx="14" cy="14" r="1.6"/><circle class="down" cx="14" cy="24" r="1.6"/><circle class="up" cx="30" cy="4" r="3.6"/><circle class="down" cx="30" cy="14" r="1.6"/><circle class="up" cx="30" cy="24" r="3.6"/><circle class="down" cx="40" cy="4" r="1.6"/><circle class="up" cx="40" cy="14" r="3.6"/><circle class="down" cx="40" cy="24" r="1.6"/><circle class="up" cx="56" cy="4" r="3.6"/><circle class="down" cx="56" cy="14" r="1.6"/><circle class="up" cx="56" cy="24" r="3.6"/><circle class="up" cx="66" cy="4" r="3.6"/><circle class="up" cx="66" cy="14" r="3.6"/><circle class="down" cx="66" cy="24" r="1.6"/><circle class="down" cx="82" cy="4" r="1.6"/><circle class="up" cx="82" cy="14" r="3.6"/><circle class="up" cx="82" cy="24" r="3.6"/><circle class="up" cx="92" cy="4" r="3.6"/><circle class="up" cx="92" cy="14" r="3.6"/><circle class="down" cx="92" cy="24" r="1.6"/><circle class="up" cx="108" cy="4" r="3.6"/><circle class="down" cx="108" cy="14" r="1.6"/><circle class="down" cx="108" cy="24" r="1.6"/><circle class="down" cx="118" cy="4" r="1.6"/><circle class="down" cx="118" cy="14" r="1.6"/><circle class="down" cx="118" cy="24" r="1.6"/><circle class="up" cx="134" cy="4" r="3.6"/><circle class="down" cx="134" cy="14" r="1.6"/><circle class="down" cx="134" cy="24" r="1.6"/><circle class="up" cx="144" cy="4" r="3.6"/><circle class="down" cx="144" cy="14" r="1.6"/><circle class="down" cx="144" cy="24" r="1.6"/><circle class="down" cx="160" cy="4" r="1.6"/><circle class="up" cx="160" cy="14" r="3.6"/><circle class="up" cx="160" cy="24" r="3.6"/><circle class="up" cx="170" cy="4" r="3.6"/><circle class="up" cx="170" cy="14" r="3.6"/><circle class="down" cx="170" cy="24" r="1.6"/></svg>
-<h1 id="title">Contact me</h1>
+<h1 id="title" tabindex="-1">Contact me</h1>
 <p class="lede">Questions about accessibility testing, speaking or my projects? Send me a message.</p>
 </div>
 </div>
@@ -45,15 +45,36 @@
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGyDMBj570_xL21k"></div>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <noscript><p>Sending this form needs JavaScript. You can reach me on LinkedIn instead.</p></noscript>
+<fieldset>
+<legend>What is your message about?</legend>
+<label class="choice"><input type="radio" name="topic" value="General message" checked> General message</label>
+<label class="choice"><input type="radio" id="demo" name="topic" value="Screen reader demo"> Request a screen reader demo</label>
+<label class="choice"><input type="radio" id="site-feedback" name="topic" value="Site feedback"> General feedback about this site</label>
+</fieldset>
+<fieldset id="feedback">
+<legend>Your feedback about this site (optional)</legend>
+<label for="ease">How easy was the site to use?</label>
+<select id="ease" name="ease">
+<option value="">Choose an answer</option>
+<option>Very easy</option>
+<option>Easy</option>
+<option>Hard</option>
+<option>Very hard</option>
+</select>
+<label for="about-page">Which page is your feedback about?</label>
+<input id="about-page" name="about_page" type="text" maxlength="200">
+<label for="technology">Which assistive technology did you use, if any?</label>
+<input id="technology" name="technology" type="text" maxlength="200">
+</fieldset>
 <label for="name">Your name (required)</label>
-<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" data-empty="Your name is empty. Enter your name." required>
+<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" data-empty="Your name is empty. Enter your name, such as Alex Smith." required>
 <label for="email">Your email address (required)</label>
-<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as name@example.com" data-empty="Your email address is empty. Enter your email address." data-invalid="Your email address is not complete. Use the full form, such as name@example.com." required>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as user@example.com" data-empty="Your email address is empty. Enter your email address, such as user@example.com." data-invalid="Your email address is invalid. It must include an @ and a domain, such as user@example.com." required>
 <label for="message">Message (required)</label>
-<textarea id="message" name="message" rows="6" maxlength="5000" data-empty="Message is empty. Write your message." required></textarea>
+<textarea id="message" name="message" rows="6" maxlength="5000" data-empty="Message is empty. Write your message in the Message box." required></textarea>
 <button type="submit">Send message</button>
 </form>
-<script src="forms.js?v=d0c6bbe8" defer></script>
+<script src="forms.js?v=618250ab" defer></script>
 <p class="meta">An invisible Cloudflare Turnstile check protects this form from spam. Read the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</p>
 </section>
 </div>
@@ -72,6 +93,7 @@
 </ul>
 </nav>
 <p>The dots at the top of each page spell its name in braille. Found an accessibility problem on this site? <a href="contact.html">Tell me about it on the contact page</a>.</p>
+<p><a class="to-top" href="#top">Back to top</a></p>
 </div>
 </footer>
 </body>

@@ -48,6 +48,16 @@
     if (box) box.classList.remove("has-focus");
   });
 
+  // Back to top: scroll all the way up and move focus to the first thing on the page (the skip link),
+  // so the keyboard and screen reader start over. Without JavaScript "#top" still scrolls up.
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest(".to-top");
+    if (!link) return;
+    event.preventDefault();
+    window.scrollTo(0, 0);
+    document.querySelector("a.skip").focus({ preventScroll: true });
+  });
+
   system.addEventListener("change", sync);
   // Coming back with the Back button can restore an older copy of the page.
   window.addEventListener("pageshow", function () { load(); sync(); });

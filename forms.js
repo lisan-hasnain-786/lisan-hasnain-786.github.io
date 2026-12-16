@@ -3,6 +3,21 @@
 (function () {
   var form = document.querySelector("form.contact");
   var fields = Array.from(form.querySelectorAll("input[required], textarea[required]"));
+  // A link to contact.html#demo arrives with the screen reader demo already chosen.
+  var demo = document.getElementById("demo");
+  if (demo && location.hash === "#demo") demo.checked = true;
+  // The site feedback questions show only when that choice is picked. Without JavaScript they always show.
+  var feedback = document.getElementById("feedback");
+  if (feedback) {
+    var reveal = function () {
+      feedback.hidden = feedback.disabled = !document.getElementById("site-feedback").checked;
+    };
+    form.addEventListener("change", function (event) {
+      if (event.target.name === "topic") reveal();
+    });
+    window.addEventListener("pageshow", reveal); // Back keeps the earlier choice
+    reveal();
+  }
   form.noValidate = true; // set here, so it only applies when these messages can replace the browser's
 
   // The words for what is wrong with a field, or "" when it is fine.

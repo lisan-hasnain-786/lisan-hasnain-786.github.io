@@ -148,7 +148,7 @@ p { margin: 0 0 1rem; }
 
 .contact { display: grid; gap: 0.35rem; max-width: 34rem; margin-bottom: 1rem; }
 .contact label { font-weight: 700; margin-top: 0.75rem; }
-.contact input, .contact textarea {
+.contact input, .contact textarea, .contact select {
   font: inherit; color: var(--ink); background: var(--surface);
   border: 2px solid var(--line); border-radius: 0.35rem; padding: 0.6rem 0.75rem; width: 100%;
 }

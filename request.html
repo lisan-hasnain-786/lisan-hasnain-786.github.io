@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=5eb8685d">
-<script src="theme.js?v=c03f9da2"></script>
+<link rel="stylesheet" href="styles.css?v=a22c95ce">
+<script src="theme.js?v=9abae4c9"></script>
 </head>
 <body>
 <a class="skip" href="#title">Skip to main content</a>
@@ -30,7 +30,7 @@
 <div class="site-header title-band">
 <div class="wrap">
 <svg class="braille" viewBox="0 0 274 28" width="342" height="35" aria-hidden="true" focusable="false"><circle class="up" cx="4" cy="4" r="3.6"/><circle class="up" cx="4" cy="14" r="3.6"/><circle class="up" cx="4" cy="24" r="3.6"/><circle class="up" cx="14" cy="4" r="3.6"/><circle class="up" cx="14" cy="14" r="3.6"/><circle class="down" cx="14" cy="24" r="1.6"/><circle class="up" cx="30" cy="4" r="3.6"/><circle class="down" cx="30" cy="14" r="1.6"/><circle class="up" cx="30" cy="24" r="3.6"/><circle class="down" cx="40" cy="4" r="1.6"/><circle class="down" cx="40" cy="14" r="1.6"/><circle class="up" cx="40" cy="24" r="3.6"/><circle class="down" cx="56" cy="4" r="1.6"/><circle class="up" cx="56" cy="14" r="3.6"/><circle class="down" cx="56" cy="24" r="1.6"/><circle class="up" cx="66" cy="4" r="3.6"/><circle class="down" cx="66" cy="14" r="1.6"/><circle class="down" cx="66" cy="24" r="1.6"/><circle class="up" cx="82" cy="4" r="3.6"/><circle class="down" cx="82" cy="14" r="1.6"/><circle class="down" cx="82" cy="24" r="1.6"/><circle class="up" cx="92" cy="4" r="3.6"/><circle class="down" cx="92" cy="14" r="1.6"/><circle class="down" cx="92" cy="24" r="1.6"/><circle class="up" cx="108" cy="4" r="3.6"/><circle class="down" cx="108" cy="14" r="1.6"/><circle class="up" cx="108" cy="24" r="3.6"/><circle class="down" cx="118" cy="4" r="1.6"/><circle class="down" cx="118" cy="14" r="1.6"/><circle class="down" cx="118" cy="24" r="1.6"/><circle class="up" cx="156" cy="4" r="3.6"/><circle class="down" cx="156" cy="14" r="1.6"/><circle class="down" cx="156" cy="24" r="1.6"/><circle class="up" cx="166" cy="4" r="3.6"/><circle class="down" cx="166" cy="14" r="1.6"/><circle class="down" cx="166" cy="24" r="1.6"/><circle class="up" cx="182" cy="4" r="3.6"/><circle class="up" cx="182" cy="14" r="3.6"/><circle class="down" cx="182" cy="24" r="1.6"/><circle class="down" cx="192" cy="4" r="1.6"/><circle class="up" cx="192" cy="14" r="3.6"/><circle class="down" cx="192" cy="24" r="1.6"/><circle class="up" cx="208" cy="4" r="3.6"/><circle class="down" cx="208" cy="14" r="1.6"/><circle class="down" cx="208" cy="24" r="1.6"/><circle class="down" cx="218" cy="4" r="1.6"/><circle class="up" cx="218" cy="14" r="3.6"/><circle class="down" cx="218" cy="24" r="1.6"/><circle class="up" cx="234" cy="4" r="3.6"/><circle class="down" cx="234" cy="14" r="1.6"/><circle class="down" cx="234" cy="24" r="1.6"/><circle class="up" cx="244" cy="4" r="3.6"/><circle class="down" cx="244" cy="14" r="1.6"/><circle class="down" cx="244" cy="24" r="1.6"/><circle class="up" cx="260" cy="4" r="3.6"/><circle class="down" cx="260" cy="14" r="1.6"/><circle class="up" cx="260" cy="24" r="3.6"/><circle class="down" cx="270" cy="4" r="1.6"/><circle class="down" cx="270" cy="14" r="1.6"/><circle class="down" cx="270" cy="24" r="1.6"/></svg>
-<h1 id="title">Request a quick accessibility check</h1>
+<h1 id="title" tabindex="-1">Request a quick accessibility check</h1>
 <p class="lede">A high-level look at your website or app with a keyboard and screen reader, to spot the main barriers.</p>
 </div>
 </div>
@@ -48,9 +48,9 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <noscript><p>Sending this form needs JavaScript. You can reach me on LinkedIn instead.</p></noscript>
 <label for="name">Your name (required)</label>
-<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" data-empty="Your name is empty. Enter your name." required>
+<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" data-empty="Your name is empty. Enter your name, such as Alex Smith." required>
 <label for="email">Your email address (required)</label>
-<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as name@example.com" data-empty="Your email address is empty. Enter your email address." data-invalid="Your email address is not complete. Use the full form, such as name@example.com." required>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as user@example.com" data-empty="Your email address is empty. Enter your email address, such as user@example.com." data-invalid="Your email address is invalid. It must include an @ and a domain, such as user@example.com." required>
 <label for="organization">Organization (optional)</label>
 <input id="organization" name="organization" type="text" autocomplete="organization" maxlength="200">
 <fieldset>
@@ -61,14 +61,14 @@
 <label class="choice"><input type="radio" name="product" value="More than one"> More than one</label>
 </fieldset>
 <label for="address">Web address or app name (required)</label>
-<input id="address" name="address" type="text" maxlength="500" pattern=".*\S.*" title="Type a web address or app name, not only spaces" data-empty="Web address or app name is empty. Enter a web address, such as example.com, or the name of the app." required>
+<input id="address" name="address" type="text" autocomplete="url" maxlength="500" pattern=".*\S.*" title="Type a web address or app name, not only spaces" data-empty="Web address or app name is empty. Enter a web address, such as www.example.com, or the name of the app." required>
 <label for="message">Tell me more about what you need tested (required)</label>
-<textarea id="message" name="message" rows="6" maxlength="5000" data-empty="“Tell me more about what you need tested” is empty. Describe what you need." required></textarea>
+<textarea id="message" name="message" rows="6" maxlength="5000" data-empty="“Tell me more about what you need tested” is empty. Describe what you need, such as the pages or tasks to test." required></textarea>
 <label for="deadline">When do you need results? (optional)</label>
 <input id="deadline" name="deadline" type="text" maxlength="200">
 <button type="submit">Send request</button>
 </form>
-<script src="forms.js?v=d0c6bbe8" defer></script>
+<script src="forms.js?v=618250ab" defer></script>
 <p class="meta">An invisible Cloudflare Turnstile check protects this form from spam. Read the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</p>
 </section>
 </div>
@@ -87,6 +87,7 @@
 </ul>
 </nav>
 <p>The dots at the top of each page spell its name in braille. Found an accessibility problem on this site? <a href="contact.html">Tell me about it on the contact page</a>.</p>
+<p><a class="to-top" href="#top">Back to top</a></p>
 </div>
 </footer>
 </body>
