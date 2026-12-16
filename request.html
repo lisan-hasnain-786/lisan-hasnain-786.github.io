@@ -36,11 +36,12 @@
 <p id="sent" class="sent" tabindex="-1">Thank you. Your request was sent.</p>
 <p>This gets you a high-level look at the main barriers. It is not a deep audit or a conformance report.</p>
 <p>Fill in every field except the ones marked optional. Please don’t include passwords or private information.</p>
-<form class="contact" action="https://api.web3forms.com/submit" method="post">
-<input type="hidden" name="access_key" value="a4d5ace0-a539-498b-9c13-bc4df4f14e27">
-<input type="hidden" name="subject" value="Quick accessibility check request">
-<input type="hidden" name="redirect" value="https://lisanhasnain.com/request.html#sent">
+<form class="contact" action="https://forms.lisanhasnain.com/" method="post">
+<input type="hidden" name="form" value="request">
 <input type="checkbox" name="botcheck" hidden>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGyDMBj570_xL21k"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<noscript><p>Sending this form needs JavaScript. You can reach me on LinkedIn instead.</p></noscript>
 <label for="name">Your name</label>
 <input id="name" name="name" type="text" autocomplete="name" required>
 <label for="email">Your email address</label>
@@ -62,7 +63,7 @@
 <input id="deadline" name="deadline" type="text">
 <button type="submit">Send request</button>
 </form>
-<p class="meta">Your request is delivered by Web3Forms, a form-to-email service.</p>
+<p class="meta">An invisible Cloudflare Turnstile check protects this form from spam. Read the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</p>
 </section>
 </main>
 <footer class="site-footer">
