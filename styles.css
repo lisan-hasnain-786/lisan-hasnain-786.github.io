@@ -72,12 +72,13 @@ a:hover { text-decoration-thickness: 0.18em; }
   font-weight: 800; text-decoration-color: var(--pin);
   text-decoration-thickness: 0.25em; text-underline-offset: 0.45em;
 }
+.themes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-bottom: 1rem; }
+.themes[hidden] { display: none; }
 .theme-toggle {
   display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 0.9rem;
   font: inherit; font-weight: 700; cursor: pointer;
   background: transparent; color: var(--band-ink); border: 2px solid var(--band-ink); border-radius: 0.35rem;
 }
-.theme-toggle[hidden] { display: none; }
 /* An empty box when off and a filled box when on, so the state does not rely on color. */
 .theme-toggle::before { content: ""; width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-radius: 0.2rem; }
 .theme-toggle[aria-pressed="true"]::before { border-width: 0.55rem; }
@@ -159,7 +160,7 @@ p { margin: 0 0 1rem; }
   .site-nav a[aria-current] { text-decoration-color: LinkText; }
 }
 @media print {
-  .site-nav, .theme-toggle, .breadcrumb, .video, .skip { display: none; }
+  .site-nav, .themes, .breadcrumb, .video, .skip { display: none; }
   /* Print in light colors whichever theme is chosen. */
   :root, :root[data-theme="dark"] { color-scheme: light; --ink: #000; --muted: #222; --link: #000; --line: #555; --surface: #fff; }
   .site-header, .site-footer, body { background: #fff; color: #000; }

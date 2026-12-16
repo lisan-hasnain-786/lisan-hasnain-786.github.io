@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   var system = window.matchMedia("(prefers-color-scheme: dark)");
-  var button = null;
+  var buttons = [];
 
   function load() {
     var saved = null;
@@ -15,20 +15,24 @@
   }
 
   function sync() {
-    if (button) button.setAttribute("aria-pressed", String(isDark()));
+    var current = isDark() ? "dark" : "light";
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.choice === current));
+    });
   }
 
   load();
 
   document.addEventListener("DOMContentLoaded", function () {
-    button = document.querySelector(".theme-toggle");
-    button.hidden = false; // hidden without JavaScript, where it could not work
+    buttons = document.querySelectorAll(".theme-toggle");
+    document.querySelector(".themes").hidden = false; // hidden without JavaScript, where they could not work
     sync();
-    button.addEventListener("click", function () {
-      var next = isDark() ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
-      sync();
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        root.dataset.theme = button.dataset.choice;
+        try { localStorage.setItem("theme", button.dataset.choice); } catch (e) {}
+        sync();
+      });
     });
   });
 

@@ -209,9 +209,12 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <a class="skip" href="#{start}">Skip to main content</a>
 <header class="site-header">
 <div class="wrap">
+<div class="themes" hidden>
+<button type="button" class="theme-toggle" data-choice="light" aria-pressed="false">Light mode</button>
+<button type="button" class="theme-toggle" data-choice="dark" aria-pressed="false">Dark mode</button>
+</div>
 <div class="topbar">
 <nav class="site-nav" aria-label="Site"><ul>{nav}</ul></nav>
-<button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
 </div>
 {braille(braille_text)}
 {intro}
