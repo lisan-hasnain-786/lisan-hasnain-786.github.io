@@ -244,7 +244,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 # ---------- Home ----------
 braille_display()
 page("index.html", "Lisan Hasnain",
-     "I’m a digital accessibility specialist. I test websites and apps with the screen readers people actually use, and help teams fix what blocks them.",
+     "Welcome! I’m glad you are here. I’m a digital accessibility specialist. I test websites and apps with assistive technology, such as screen readers, and help teams fix what blocks people.",
      "lisan hasnain",
      "Portfolio of Lisan Hasnain, a CPACC-certified digital accessibility specialist at Siteimprove.",
      "\n".join([
@@ -253,8 +253,18 @@ page("index.html", "Lisan Hasnain",
                  'alt="Drawing of a braille display: seven cells with raised pins that spell the word braille.">'
                  + PATENT_INTRO + patents()),
          section("now", "What I do now",
-                 "<p>I’m a Digital Accessibility Specialist at Siteimprove, where I’ve worked since September 2024. I audit customer websites against WCAG, Section 508 and the ADA, combining manual screen reader testing with automated testing and remediation advice. That work has included customers in education, healthcare and local government.</p>"
+                 "<p>I’m a Digital Accessibility Specialist at Siteimprove, where I’ve worked since September 2024. I audit customer websites against WCAG, Section 508 and the ADA, combining manual testing with assistive technology with automated testing and remediation advice. That work has included customers in education, healthcare and local government.</p>"
                  '<p>I hold the Certified Professional in Accessibility Core Competencies (CPACC) credential from the International Association of Accessibility Professionals. <a href="experience.html">Read my full work history</a>.</p>'),
+         section("at", "Assistive technology I test with",
+                 "<p>I’m primarily a screen reader user, on Mac, Windows and iOS. I also test with other kinds of assistive technology and ways of using a device:</p>"
+                 '<div class="prose"><ul>'
+                 "<li>Screen readers</li>"
+                 "<li>Keyboard only</li>"
+                 "<li>Screen magnification and zoom</li>"
+                 "<li>Voice control</li>"
+                 "<li>Switch access</li>"
+                 "<li>Braille displays</li>"
+                 "</ul></div>"),
          section("how", "How I got here",
                  "<p>I’m visually impaired, a braille reader, and a long-time user of screen readers. As a student at the University of St. Thomas I found accessibility gaps in the university’s apps and websites, and worked with the web teams to fix them.</p>"
                  '<p>In May 2024 I was the student speaker at my business college’s commencement. <a href="speech.html">Watch the speech or read the transcript</a>.</p>'),
