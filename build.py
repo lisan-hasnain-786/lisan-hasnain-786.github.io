@@ -7,7 +7,7 @@ from pathlib import Path
 
 LINKEDIN = "https://www.linkedin.com/in/lisan-hasnain-2b9667194/"
 GITHUB = "https://github.com/lisan-hasnain-786"
-SITE = "https://lisan-hasnain-786.github.io/"
+SITE = "https://lisanhasnain.com/"
 VIDEO_ID = "AwBMaqPS6eI"
 PATENT_1 = "https://patents.google.com/patent/US11640769B2/en"
 PATENT_2 = "https://patents.google.com/patent/US11915607B2/en"
