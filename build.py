@@ -28,6 +28,7 @@ LABEL = dict(PAGES)
 LABEL["speech.html"] = "Commencement speech"
 LABEL["contact.html"] = "Contact"
 LABEL["request.html"] = "Request a quick check"
+LABEL["accessibility.html"] = "Accessibility statement"
 
 # Uncontracted braille: raised dot numbers for each letter.
 DOTS = dict(zip("abcdefghijklmnopqrstuvwxyz", (
@@ -226,11 +227,12 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <ul>
 <li>{link("request.html", "Request a quick accessibility check")}</li>
 <li>{link("contact.html", "Contact me")}</li>
+<li>{link("accessibility.html", "Accessibility statement")}</li>
 <li><a href="{LINKEDIN}">Lisan Hasnain on LinkedIn</a></li>
 <li><a href="{GITHUB}">Lisan Hasnain on GitHub</a></li>
 </ul>
 </nav>
-<p>The dots at the top of each page spell its name in braille. Found an accessibility problem here? Please tell me on LinkedIn.</p>
+<p>The dots at the top of each page spell its name in braille. Found an accessibility problem here? Please <a href="contact.html">tell me about it</a>.</p>
 </div>
 </footer>
 </body>
@@ -547,3 +549,38 @@ page("request.html", "Request a quick accessibility check",
      "Ask Lisan Hasnain for a high-level accessibility check of a website or app.",
      request_form(),
      parents=("testing.html",))
+
+# ---------- Accessibility statement ----------
+# Say only what has really been tested. Update the date and lists after each round of testing.
+def statement(ident, heading, body):
+    return (f'<section aria-labelledby="{ident}">\n<h2 id="{ident}">{heading}</h2>\n'
+            f'<div class="prose">{body}</div>\n</section>')
+
+
+page("accessibility.html", "Accessibility statement",
+     "I want everyone to be able to use this site, whatever assistive technology they use.",
+     "accessibility",
+     "How accessible lisanhasnain.com is, how it was tested and how to report a problem.",
+     "\n".join([
+         statement("standard", "The standard I aim for",
+                   "<p>I aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. "
+                   "The site does not fully meet them yet, because of the video captions described under known problems.</p>"),
+         statement("built", "What is built in",
+                   "<ul><li>Landmarks, one main heading on each page and headings in order.</li>"
+                   "<li>A link that skips to the main content, and breadcrumbs.</li>"
+                   "<li>A visible outline around the item that has keyboard focus.</li>"
+                   "<li>Light and dark themes.</li>"
+                   "<li>Text alternatives for images and labels on form fields.</li></ul>"),
+         statement("tested", "How it was tested, December 2026",
+                   "<ul><li>Text contrast measured on every page in both themes.</li>"
+                   "<li>Keyboard focus checked on every page with the Tab key in a Chromium-based browser.</li>"
+                   "<li>TalkBack with Chrome on a simulated Android phone, on the accessibility testing and request pages.</li></ul>"
+                   "<p>Testing with NVDA, JAWS, VoiceOver, Safari and Firefox is not complete.</p>"),
+         statement("problems", "Known problems",
+                   "<ul><li>The commencement speech video has only automatic captions, which contain mistakes. "
+                   'The <a href="speech.html">speech page has a full transcript</a>.</li>'
+                   "<li>Some screen readers may say \u201ccurrent page\u201d or \u201cbreadcrumb\u201d twice.</li></ul>"),
+         statement("report", "Report a problem",
+                   '<p><a href="contact.html">Send me a message</a> with the page, what you were doing, '
+                   "and the browser and assistive technology you use.</p>"),
+     ]))
