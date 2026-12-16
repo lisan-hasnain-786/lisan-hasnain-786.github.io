@@ -162,16 +162,23 @@ def version(name):
 
 
 def page(file, title, lede, braille_text, description, content, parents=()):
-    current = ' aria-current="page"'
-    section_current = ' aria-current="true"'  # marks the section you are in
-    nav = "".join(
-        f'<li><a href="{f}"{current if f == file else (section_current if f in parents else "")}>{n}</a></li>'
-        for f, n in PAGES)
+    def link(href, text):
+        """A link that also says in words when it is the current page or section,
+        because not every screen reader and browser speaks aria-current."""
+        state, note = "", ""
+        if href == file:
+            state, note = ' aria-current="page"', ", current page"
+        elif href in parents:
+            state, note = ' aria-current="true"', ", current section"
+        hidden = f'<span class="visually-hidden">{note}</span>' if note else ""
+        return f'<a href="{href}"{state}>{text}{hidden}</a>'
+
+    nav = "".join(f"<li>{link(f, n)}</li>" for f, n in PAGES)
     crumbs = []
     if file != "index.html":
         for f in ("index.html", *parents):
             crumbs.append(f'<li><a href="{f}">{LABEL[f]}</a></li>')
-    crumbs.append(f'<li><a href="{file}" aria-current="page">{LABEL[file]}</a></li>')
+    crumbs.append(f"<li>{link(file, LABEL[file])}</li>")
     doc_title = f"{LABEL[file]} | Lisan Hasnain"
     intro = f'<h1>{title}</h1>\n<p class="lede">{lede}</p>'
     if file == "index.html":
@@ -209,7 +216,7 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 {intro}
 </div>
 </header>
-<nav class="breadcrumb" aria-label="breadcrumb"><div class="wrap"><ol>{"".join(crumbs)}</ol></div></nav>
+<nav class="breadcrumb" aria-label="breadcrumb"><div class="wrap"><span class="visually-hidden">Breadcrumb</span><ol>{"".join(crumbs)}</ol></div></nav>
 <main id="main" class="wrap">
 {content}
 </main>
@@ -217,8 +224,8 @@ def page(file, title, lede, braille_text, description, content, parents=()):
 <div class="wrap">
 <nav aria-label="Contact and profiles">
 <ul>
-<li><a href="request.html"{current if file == "request.html" else ""}>Request a quick accessibility check</a></li>
-<li><a href="contact.html"{current if file == "contact.html" else ""}>Contact me</a></li>
+<li>{link("request.html", "Request a quick accessibility check")}</li>
+<li>{link("contact.html", "Contact me")}</li>
 <li><a href="{LINKEDIN}">Lisan Hasnain on LinkedIn</a></li>
 <li><a href="{GITHUB}">Lisan Hasnain on GitHub</a></li>
 </ul>
