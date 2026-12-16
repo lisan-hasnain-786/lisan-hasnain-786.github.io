@@ -571,29 +571,47 @@ def statement(ident, heading, body):
 
 
 page("accessibility.html", "Accessibility statement",
-     "I want everyone to be able to use this site, whatever assistive technology they use.",
+     "Lisan Hasnain is committed to ensuring digital accessibility for people with disabilities. I am continually improving the experience for everyone and applying the relevant accessibility standards.",
      "accessibility",
-     "How accessible lisanhasnain.com is, how it was tested and how to report a problem.",
+     "Accessibility statement for lisanhasnain.com: conformance status, known issues, testing methods and feedback.",
      "\n".join([
-         statement("standard", "The standard I aim for",
-                   "<p>I aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. "
-                   "The site does not fully meet them yet, because of the video captions described under known problems.</p>"),
-         statement("built", "What is built in",
-                   "<ul><li>Landmarks, one main heading on each page and headings in order.</li>"
-                   "<li>A link that skips to the main content, and breadcrumbs.</li>"
-                   "<li>A visible outline around the item that has keyboard focus.</li>"
-                   "<li>Light and dark themes.</li>"
-                   "<li>Text alternatives for images and labels on form fields.</li></ul>"),
-         statement("tested", "How it was tested, December 2026",
+         statement("efforts", "Efforts to support accessibility",
+                   f'<p>This statement applies to <a href="{SITE}">lisanhasnain.com</a>. I take the following measures to ensure its accessibility:</p>'
+                   "<ul><li>Accessibility is considered in the design and development of every page.</li>"
+                   "<li>Pages use landmarks, headings in order, a skip link and breadcrumbs.</li>"
+                   "<li>Keyboard focus is visible, and light and dark themes are offered.</li>"
+                   "<li>Images have text alternatives and form fields have labels.</li></ul>"),
+         statement("conformance", "Conformance status",
+                   "<p>Current accessibility standard of the site: Web Content Accessibility Guidelines (WCAG) 2.2, level AA.</p>"
+                   "<p>Current content conformance status: <strong>partially conformant</strong>. "
+                   "Some parts of the content do not fully conform to the accessibility standard.</p>"),
+         statement("issues", "Known accessibility issues",
+                   "<p>Despite my best efforts, you may experience some issues. Please contact me if you find one that is not listed here.</p>"
+                   "<ul><li><strong>Video captions:</strong> the commencement speech video has only automatic captions, which contain mistakes. "
+                   'The <a href="speech.html">speech page has a full transcript</a>.</li>'
+                   "<li><strong>Repeated announcements:</strong> some screen readers may say \u201ccurrent page\u201d or \u201cbreadcrumb\u201d twice.</li></ul>"),
+         statement("compatibility", "Compatibility with browsers and assistive technology",
+                   "<p>This site is designed to be compatible with the following browsers:</p>"
+                   "<ul><li>Chrome</li><li>Safari</li><li>Firefox</li><li>Edge</li></ul>"
+                   "<p>It is designed to be compatible with the following assistive technologies:</p>"
+                   "<ul><li>Screen readers, including NVDA, JAWS, VoiceOver and TalkBack</li>"
+                   "<li>Keyboard-only navigation</li>"
+                   "<li>Screen magnification and zoom</li>"
+                   "<li>Voice control</li></ul>"),
+         statement("technologies", "Technologies",
+                   "<p>The accessibility of this site relies on the following technologies:</p>"
+                   "<ul><li>HTML</li><li>WAI-ARIA</li><li>CSS</li><li>JavaScript</li></ul>"),
+         statement("assessment", "Assessment methods",
+                   "<p>I assessed the accessibility of this site by self-evaluation, in December 2026:</p>"
                    "<ul><li>Text contrast measured on every page in both themes.</li>"
-                   "<li>Keyboard focus checked on every page with the Tab key in a Chromium-based browser.</li>"
+                   "<li>Keyboard testing with the Tab key in a Chromium-based browser.</li>"
                    "<li>TalkBack with Chrome on a simulated Android phone, on the accessibility testing and request pages.</li></ul>"
                    "<p>Testing with NVDA, JAWS, VoiceOver, Safari and Firefox is not complete.</p>"),
-         statement("problems", "Known problems",
-                   "<ul><li>The commencement speech video has only automatic captions, which contain mistakes. "
-                   'The <a href="speech.html">speech page has a full transcript</a>.</li>'
-                   "<li>Some screen readers may say \u201ccurrent page\u201d or \u201cbreadcrumb\u201d twice.</li></ul>"),
-         statement("report", "Report a problem",
-                   '<p><a href="contact.html">Send me a message</a> with the page, what you were doing, '
+         statement("feedback", "Feedback process",
+                   "<p>I welcome your feedback on the accessibility of this site. "
+                   'Please <a href="contact.html">contact me through the contact form</a> and include the page, what you were doing, '
                    "and the browser and assistive technology you use.</p>"),
+         statement("approval", "Formal approval of this accessibility statement",
+                   "<p>This accessibility statement is approved by Lisan Hasnain, site owner.</p>"
+                   "<p>It was created on 15 December 2026, following the format of the Siteimprove Accessibility Statement Generator.</p>"),
      ]))
