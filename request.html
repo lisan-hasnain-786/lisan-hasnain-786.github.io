@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=2e88194e">
+<link rel="stylesheet" href="styles.css?v=090b1b92">
 <script src="theme.js?v=ae91c7f2"></script>
 </head>
 <body>
@@ -43,7 +43,7 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <noscript><p>Sending this form needs JavaScript. You can reach me on LinkedIn instead.</p></noscript>
 <label for="name">Your name</label>
-<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" required>
+<input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" required>
 <label for="email">Your email address</label>
 <input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as name@example.com" required>
 <label for="organization">Organization (optional)</label>
@@ -56,7 +56,7 @@
 <label class="choice"><input type="radio" name="product" value="More than one"> More than one</label>
 </fieldset>
 <label for="address">Web address or app name</label>
-<input id="address" name="address" type="text" maxlength="500" pattern=".*\S.*" required>
+<input id="address" name="address" type="text" maxlength="500" pattern=".*\S.*" title="Type a web address or app name, not only spaces" required>
 <label for="message">Tell me more about what you need tested</label>
 <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
 <label for="deadline">When do you need results? (optional)</label>
