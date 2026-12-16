@@ -202,3 +202,7 @@ p { margin: 0 0 1rem; }
   .site-header, .site-footer, body { background: #fff; color: #000; }
   .site-header a, .site-footer a, .lede, .site-footer p { color: #000; }
 }
+
+/* Works cited: hanging indent, long addresses wrap */
+.cited { list-style: none; padding: 0; }
+.cited li { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; margin-bottom: .75em; }
