@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=e9fe6da6">
+<link rel="stylesheet" href="styles.css?v=1d395df1">
 <script src="theme.js?v=b1358955"></script>
 </head>
 <body>
@@ -50,7 +50,8 @@
 <label for="name">Your name (required)</label>
 <input id="name" name="name" type="text" autocomplete="name" maxlength="200" pattern=".*\S.*" title="Type your name, not only spaces" data-empty="Your name is empty. Enter your name, such as Alex Smith." required>
 <label for="email">Your email address (required)</label>
-<input id="email" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as user@example.com" data-empty="Your email address is empty. Enter your email address, such as user@example.com." data-invalid="Your email address is invalid. It must include an @ and a domain, such as user@example.com." required>
+<p class="hint" id="email-hint">Use a full address, such as user@example.com.</p>
+<input id="email" aria-describedby="email-hint" name="email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="A full address, such as user@example.com" data-empty="Your email address is empty. Enter your email address, such as user@example.com." data-invalid="Your email address is invalid. It must include an @ and a domain, such as user@example.com." required>
 <label for="organization">Organization (optional)</label>
 <input id="organization" name="organization" type="text" autocomplete="organization" maxlength="200">
 <fieldset>
@@ -61,14 +62,15 @@
 <label class="choice"><input type="radio" name="product" value="More than one"> More than one</label>
 </fieldset>
 <label for="address">Web address or app name (required)</label>
-<input id="address" name="address" type="text" autocomplete="url" maxlength="500" pattern=".*\S.*" title="Type a web address or app name, not only spaces" data-empty="Web address or app name is empty. Enter a web address, such as www.example.com, or the name of the app." required>
+<p class="hint" id="address-hint">For example, www.example.com, or the name of the app.</p>
+<input id="address" aria-describedby="address-hint" name="address" type="text" autocomplete="url" maxlength="500" pattern=".*\S.*" title="Type a web address or app name, not only spaces" data-empty="Web address or app name is empty. Enter a web address, such as www.example.com, or the name of the app." required>
 <label for="message">Tell me more about what you need tested (required)</label>
 <textarea id="message" name="message" rows="6" maxlength="5000" data-empty="“Tell me more about what you need tested” is empty. Describe what you need, such as the pages or tasks to test." required></textarea>
 <label for="deadline">When do you need results? (optional)</label>
 <input id="deadline" name="deadline" type="text" maxlength="200">
 <button type="submit">Send request</button>
 </form>
-<script src="forms.js?v=618250ab" defer></script>
+<script src="forms.js?v=37487939" defer></script>
 <p class="meta">An invisible Cloudflare Turnstile check protects this form from spam. Read the <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</p>
 </section>
 </div>
@@ -82,6 +84,8 @@
 <li><a class="solo" href="accessibility.html">Accessibility statement</a></li>
 <li><a class="solo" href="terms.html">Terms of service</a></li>
 <li><a class="solo" href="privacy.html">Privacy policy</a></li>
+<li><a class="solo" href="sitemap.html">Site map</a></li>
+<li><a class="solo" href="glossary.html">Abbreviations</a></li>
 <li><a class="solo" href="https://www.linkedin.com/in/lisan-hasnain-2b9667194/">Lisan Hasnain on LinkedIn</a></li>
 <li><a class="solo" href="https://github.com/lisan-hasnain-786">Lisan Hasnain on GitHub</a></li>
 </ul>

@@ -29,10 +29,12 @@
   function show(field, text) {
     var id = field.id + "-error";
     var message = document.getElementById(id);
+    var hint = document.getElementById(field.id + "-hint") ? field.id + "-hint" : "";
     if (!text) {
       if (message) message.remove();
       field.removeAttribute("aria-invalid");
-      field.removeAttribute("aria-describedby");
+      if (hint) field.setAttribute("aria-describedby", hint);
+      else field.removeAttribute("aria-describedby");
       return;
     }
     if (!message) {
@@ -41,7 +43,7 @@
     }
     message.textContent = "Error: " + text;
     field.setAttribute("aria-invalid", "true");
-    field.setAttribute("aria-describedby", id);
+    field.setAttribute("aria-describedby", hint ? hint + " " + id : id);
   }
 
   form.addEventListener("submit", function (event) {
