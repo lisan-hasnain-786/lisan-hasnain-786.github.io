@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk handout: Don’t Sweat the Small Stuff | Lisan Hasnain</title>
+<meta name="description" content="Handout for Lisan Hasnain&#x27;s AccessU 2026 talk on fixing WCAG failures before best practices.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lisanhasnain.com/talk-wcag-failures-first.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="styles.css?v=e9fe6da6">
+<script src="theme.js?v=b1358955"></script>
+</head>
+<body>
+<a class="skip" href="#title">Skip to main content</a>
+<header class="site-header">
+<div class="wrap">
+<div class="themes" hidden>
+<button type="button" class="theme-toggle" data-choice="light" aria-pressed="false">Light mode</button>
+<button type="button" class="theme-toggle" data-choice="dark" aria-pressed="false">Dark mode</button>
+</div>
+<div class="topbar">
+<nav class="site-nav" aria-label="Site"><ul><li><a class="solo" href="index.html">Home</a></li><li><a class="solo" href="experience.html">Experience</a></li><li><a class="solo" href="testing.html">Accessibility testing</a></li><li><a class="solo" href="education.html">Education</a></li><li><a class="solo" href="projects.html">Projects</a></li><li><a href="speaking.html" aria-current="true">Speaking<span class="visually-hidden">, current section</span></a></li><li><a class="solo" href="resume.html">Resume</a></li></ul></nav>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="site-header title-band">
+<div class="wrap">
+<svg class="braille" viewBox="0 0 174 28" width="218" height="35" aria-hidden="true" focusable="false"><circle class="up" cx="4" cy="4" r="3.6"/><circle class="up" cx="4" cy="14" r="3.6"/><circle class="down" cx="4" cy="24" r="1.6"/><circle class="down" cx="14" cy="4" r="1.6"/><circle class="up" cx="14" cy="14" r="3.6"/><circle class="down" cx="14" cy="24" r="1.6"/><circle class="up" cx="30" cy="4" r="3.6"/><circle class="down" cx="30" cy="14" r="1.6"/><circle class="down" cx="30" cy="24" r="1.6"/><circle class="down" cx="40" cy="4" r="1.6"/><circle class="down" cx="40" cy="14" r="1.6"/><circle class="down" cx="40" cy="24" r="1.6"/><circle class="up" cx="56" cy="4" r="3.6"/><circle class="down" cx="56" cy="14" r="1.6"/><circle class="up" cx="56" cy="24" r="3.6"/><circle class="up" cx="66" cy="4" r="3.6"/><circle class="up" cx="66" cy="14" r="3.6"/><circle class="down" cx="66" cy="24" r="1.6"/><circle class="up" cx="82" cy="4" r="3.6"/><circle class="down" cx="82" cy="14" r="1.6"/><circle class="down" cx="82" cy="24" r="1.6"/><circle class="up" cx="92" cy="4" r="3.6"/><circle class="up" cx="92" cy="14" r="3.6"/><circle class="down" cx="92" cy="24" r="1.6"/><circle class="up" cx="108" cy="4" r="3.6"/><circle class="down" cx="108" cy="14" r="1.6"/><circle class="up" cx="108" cy="24" r="3.6"/><circle class="down" cx="118" cy="4" r="1.6"/><circle class="up" cx="118" cy="14" r="3.6"/><circle class="down" cx="118" cy="24" r="1.6"/><circle class="up" cx="134" cy="4" r="3.6"/><circle class="down" cx="134" cy="14" r="1.6"/><circle class="up" cx="134" cy="24" r="3.6"/><circle class="down" cx="144" cy="4" r="1.6"/><circle class="down" cx="144" cy="14" r="1.6"/><circle class="up" cx="144" cy="24" r="3.6"/><circle class="down" cx="160" cy="4" r="1.6"/><circle class="up" cx="160" cy="14" r="3.6"/><circle class="up" cx="160" cy="24" r="3.6"/><circle class="up" cx="170" cy="4" r="3.6"/><circle class="up" cx="170" cy="14" r="3.6"/><circle class="down" cx="170" cy="24" r="1.6"/></svg>
+<h1 id="title" tabindex="-1">Don’t Sweat the Small Stuff</h1>
+<p class="lede">WCAG failures first. Best practices later. The handout for my session at John Slatin AccessU 2026, May 12, 2026.</p>
+</div>
+</div>
+<nav class="breadcrumb" aria-label="breadcrumb"><div class="wrap"><span class="visually-hidden">Breadcrumb</span><ul><li><a class="solo" href="index.html">Home</a></li><li><a class="solo" href="speaking.html">Speaking</a></li><li><a href="talk-wcag-failures-first.html" aria-current="page">Talk handout: Don’t Sweat the Small Stuff<span class="visually-hidden">, current page</span></a></li></ul></div></nav>
+<div class="wrap content">
+<section aria-labelledby="why">
+<h2 id="why">Why I’m here</h2>
+<p>I keep watching teams ship 30 fixes and miss the point. A sprint closes with 30 accessibility tickets done. Screen reader users still can’t complete checkout. Keyboard users still can’t open the menu. Effort went up. Access didn’t.</p>
+</section>
+<section aria-labelledby="agenda">
+<h2 id="agenda">Where we’re going</h2>
+<div class="prose"><ol><li>Why teams fix the wrong things first, and why I keep seeing it</li><li>WCAG failures vs. best practices, with real code we can pick apart</li><li>Where it gets messy: three exercises in the gray area</li><li>How to decide what to fix first: three questions I ask every time</li><li>Doing the work: more exercises, real practice</li><li>Pushback you’ll hear, and what to say back</li></ol></div>
+</section>
+<section aria-labelledby="pattern">
+<h2 id="pattern">Effort is not the same as impact</h2>
+<p>A long fix list isn’t the same as an accessible product.</p><h3>What I see in real sprints</h3><p>32 tickets closed. 3 users still locked out.</p><p>32 fixes shipped:</p><div class="prose"><ul><li>Color contrast tweaks</li><li>ARIA label refinements</li><li>Heading order cleanup</li><li>Decorative alt text</li></ul></div><p>3 users still blocked:</p><div class="prose"><ul><li>Login form has no labels</li><li>Modal traps keyboard focus</li><li>Submit button needs a mouse</li></ul></div><h3>What gets measured isn’t what gets felt</h3><p>What gets fixed:</p><div class="prose"><ul><li>Things flagged by automated tools</li><li>Items showing up on a dashboard</li><li>Quick visual cleanup</li><li>Whatever is easy to verify</li></ul></div><p>What users actually feel:</p><div class="prose"><ul><li>Whether they can complete the task</li><li>Whether they can use a keyboard</li><li>Whether the screen reader makes sense</li><li>Whether the page actually works</li></ul></div>
+</section>
+<section aria-labelledby="causes">
+<h2 id="causes">Why this happens</h2>
+<p>Three different things, one giant pile. Most accessibility resources blend these into a single list:</p><div class="prose"><ul><li><strong>WCAG success criteria:</strong> conformance requirements. Pass or fail. Tied to legal and contractual obligations.</li><li><strong>ARIA APG:</strong> authoring patterns. Recommended ways to build components. Not pass/fail.</li><li><strong>Tips:</strong> best practices. Quality of experience. Useful, but not required.</li></ul></div><h3>And the tools don’t help</h3><p>Every issue looks the same on a dashboard. Issues found: 47. Each of these is marked moderate:</p><div class="prose"><ul><li>Image missing alt text</li><li>Form input has no label</li><li>Heading level skipped</li><li>Color contrast 4.3:1</li><li>Link has generic text</li><li>ARIA attribute redundant</li><li>Decorative image not hidden</li></ul></div><p>Same severity. Different worlds. Two of these stop a screen reader user from logging in. The rest are quality issues. Work the list top to bottom and you’ll fix five cosmetic things before you ever touch the form label.</p>
+</section>
+<section aria-labelledby="part1">
+<h2 id="part1">Part 1: Two things, one label</h2>
+<p>WCAG failures and best practices keep getting treated the same.</p><h3>What WCAG actually says</h3><p>A failure is a missed success criterion. Pass or fail. If the content doesn’t meet a Success Criterion in WCAG 2.1, it’s a failure. There’s no in-between.</p><div class="prose"><ul><li>Pass / fail.</li><li>Counts toward conformance.</li><li>Carries legal and contractual weight.</li><li>Defined by W3C, not by tool vendors.</li></ul></div><p>If a user can’t complete the task because of this, it’s a failure.</p><h3>What best practices actually are</h3><p>Useful improvements. Not required for conformance. A best practice makes the experience better. Skipping one doesn’t fail WCAG, even if it’s worth doing.</p><div class="prose"><ul><li>Quality recommendation.</li><li>Doesn’t change pass/fail status.</li><li>Often comes from ARIA APG, MDN, internal style guides.</li><li>Worth doing, after the failures are gone.</li></ul></div><p>If skipping it would still let users complete the task, it’s a best practice.</p><h3>How WCAG failures differ</h3><div class="prose"><ul><li><strong>Defined by:</strong> WCAG 2.1 success criteria</li><li><strong>Outcome:</strong> pass or fail</li><li><strong>Affects conformance:</strong> yes</li><li><strong>Legal exposure:</strong> yes</li><li><strong>User impact:</strong> often blocks the task</li><li><strong>When to fix:</strong> first</li></ul></div><h3>How best practices differ</h3><div class="prose"><ul><li><strong>Defined by:</strong> ARIA APG, MDN, style guides</li><li><strong>Outcome:</strong> better or worse</li><li><strong>Affects conformance:</strong> no</li><li><strong>Legal exposure:</strong> generally no</li><li><strong>User impact:</strong> usually friction at most</li><li><strong>When to fix:</strong> after</li></ul></div><h3>Exercise A: this form has no label. Users get stuck.</h3><pre><code>&lt;form&gt;
+  &lt;input type="email" placeholder="Email"&gt;
+  &lt;button&gt;Sign in&lt;/button&gt;
+&lt;/form&gt;</code></pre><p><strong>WCAG failure.</strong> Fails 1.3.1 Info and Relationships, 4.1.2 Name, Role, Value.</p><p><strong>Severity: Blocker.</strong> Screen reader announces “edit, blank.” User cannot identify the field.</p><p>The fix: add a real &lt;label&gt;. Placeholder is not a substitute, and it disappears the moment a user types.</p><h3>Exercise B: this modal won’t let keyboard users out</h3><pre><code>&lt;div role="dialog" aria-modal="true"&gt;
+  &lt;h2&gt;Confirm action&lt;/h2&gt;
+  &lt;button&gt;Cancel&lt;/button&gt;
+  &lt;button&gt;Confirm&lt;/button&gt;
+  // no Escape handler, no focus return
+&lt;/div&gt;</code></pre><p><strong>WCAG failure.</strong> Fails 2.1.2 No Keyboard Trap and 2.4.3 Focus Order.</p><p><strong>Severity: Blocker.</strong> Mouse users close it. Keyboard users can’t escape. Page is over.</p><p>The fix: handle Escape, trap focus inside the dialog while open, return focus to the trigger on close.</p><h3>Exercise C: this focus ring is ugly. Users are fine.</h3><pre><code>/* No custom focus styles defined */
+button {
+  background: #f59e0b;
+  color: white;
+  padding: 0.5rem 1rem;
+}
+/* Focus ring inherits browser default */</code></pre><p><strong>Best practice.</strong> Meets 2.4.7 Focus Visible. Style isn’t branded, but functional.</p><p><strong>Severity: Polish.</strong> Users can complete the task. Branding the ring is design tuning.</p><p>The improvement: brand the focus ring so it matches your design. Schedule it after the blockers, not before.</p>
+</section>
+<section aria-labelledby="part2">
+<h2 id="part2">Part 2: Where it gets messy</h2>
+<p>The same code can be a failure or a best practice. Three exercises.</p><h3>Exercise 1: same aria-label pattern. One passes, one fails.</h3><pre><code>// Version A
+&lt;button aria-label="Save"&gt;
+  Save
+&lt;/button&gt;
+
+// Version B
+&lt;button aria-label="Submit form"&gt;
+  Save
+&lt;/button&gt;</code></pre><p>Same pattern. Different label values. Which one fails?</p><div class="prose"><ul><li><strong>A passes 2.5.3.</strong> Label and visible text match. Redundant, but not a failure.</li><li><strong>B fails 2.5.3 Label in Name.</strong> Voice control user says “click Save” and nothing happens. Button’s accessible name is “Submit form.”</li></ul></div><h3>Exercise 2: skipping a heading level isn’t always a failure</h3><pre><code>&lt;h1&gt;Product reviews&lt;/h1&gt;
+&lt;h2&gt;Editor's picks&lt;/h2&gt;
+&lt;h4&gt;Best for beginners&lt;/h4&gt; // h3 skipped
+&lt;h4&gt;Best on a budget&lt;/h4&gt;</code></pre><p>Failure or best practice? It depends.</p><p>WCAG doesn’t explicitly require sequential headings. SC 1.3.1 fails only if the skipped level breaks a programmatic relationship a user relies on. If the document outline still makes sense via the screen reader’s heading list, it’s a best-practice gap. If it doesn’t, it’s a failure.</p><h3>Exercise 3: “Click here” depends on what surrounds it</h3><pre><code>// Version A
+&lt;p&gt;
+  To download the report
+  &lt;a href="…"&gt;click here&lt;/a&gt;.
+&lt;/p&gt;
+
+// Version B
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="…"&gt;click here&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="…"&gt;click here&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre><p>Same link text. Different surroundings. Which fails?</p><div class="prose"><ul><li><strong>A passes 2.4.4 (A).</strong> Purpose is determinable from the surrounding sentence. Best practice to rewrite, but not a failure.</li><li><strong>B fails 2.4.4.</strong> List items isolate each link. Screen reader links list reads “click here, click here.” Purpose is gone.</li></ul></div>
+</section>
+<section aria-labelledby="part3">
+<h2 id="part3">Part 3: How to decide what to fix first</h2>
+<p>Three questions. Run every issue through them.</p><h3>Question 1: can you name the success criterion it fails?</h3><p>If you can’t point to a specific SC, you don’t have a failure yet. You have a concern.</p><div class="prose"><ul><li><strong>Yes, easily:</strong> maps to a specific SC. The mapping is obvious. Tag it as a failure and move on.</li><li><strong>Sort of, depends:</strong> the mapping is fuzzy. Test with assistive tech before classifying. This is the gray area.</li><li><strong>No, can’t find one:</strong> no SC fits. It’s a quality concern, not a conformance one. Park it as best practice.</li></ul></div><h3>Question 2: does it block the task, slow the task, or just annoy?</h3><div class="prose"><ul><li><strong>Blocks:</strong> user cannot complete the task at all. No workaround inside the product.</li><li><strong>Slows:</strong> user can complete it, but with extra steps, time, or external help.</li><li><strong>Annoys:</strong> user can complete it normally. The experience is rougher than it should be.</li></ul></div><h3>Question 3: who feels it, and how often does it come up?</h3><p>A blocker on a checkout page hits everyone trying to buy. A blocker in a rarely-used admin tool hits a small group. Both are real. Both are not equal.</p><div class="prose"><ul><li><strong>High traffic and blocks task:</strong> top of the queue. Always.</li><li><strong>High traffic and slows task:</strong> next. Affects many people daily.</li><li><strong>Low traffic and blocks task:</strong> real harm to a smaller group. Don’t ignore.</li><li><strong>Low traffic and slows task:</strong> schedule it. Don’t lead with it.</li></ul></div><h3>Severity: four words you’ll keep using</h3><p>Same labels, every time.</p><div class="prose"><ul><li><strong>Blocker:</strong> user cannot complete a critical task with their assistive tech.</li><li><strong>Barrier:</strong> user can complete the task with significant friction or workarounds.</li><li><strong>Friction:</strong> task works, but quality of experience is degraded.</li><li><strong>Polish:</strong> best practice gap. Doesn’t change ability to complete the task.</li></ul></div><h3>Putting it together</h3><p>Severity and WCAG status tell you where to start. Run every issue through this before you assign sprint points.</p><div class="prose"><ul><li><strong>WCAG failure that blocks or slows users:</strong> fix first. Real failure, blocks users.</li><li><strong>WCAG failure that doesn’t block:</strong> fix soon. Failure, but limited impact.</li><li><strong>Best practice or gray area that blocks or slows users:</strong> fix next. Real impact, gray on conformance.</li><li><strong>Best practice or gray area that doesn’t block:</strong> schedule later. Polish work.</li></ul></div>
+</section>
+<section aria-labelledby="part4">
+<h2 id="part4">Part 4: Doing the work</h2>
+<p>Two more exercises, then practical things you can use tomorrow.</p><h3>Exercise 4: three alts, one image, three different verdicts</h3><pre><code>// Version A
+&lt;img src="shoe.jpg"&gt;
+
+// Version B
+&lt;img src="shoe.jpg" alt="image"&gt;
+
+// Version C
+&lt;img src="shoe.jpg"
+     alt="Red running shoe with white sole"&gt;</code></pre><p>Which fails WCAG? Which is best practice? Which is in between?</p><div class="prose"><ul><li><strong>A fails 1.1.1.</strong> Missing alt entirely. Screen reader reads filename or skips it.</li><li><strong>B technically passes.</strong> Has alt, so 1.1.1 passes. “image” tells the user nothing: best practice failure.</li><li><strong>C passes and is good.</strong> Describes the image meaningfully. Conveys the same info as the visual.</li></ul></div><h3>First: name the success criterion. No SC, no failure.</h3><div class="prose"><ul><li>If you can’t cite the SC, you’re not looking at a failure yet. You’re looking at a concern.</li><li>Open the SC text. Read “Understanding” and “Techniques”.</li><li>Test with the relevant assistive tech, not just a scanner.</li><li>If reasonable people would disagree, log it as gray area, not failure.</li><li>Cite the SC number in the ticket. Future you will thank you.</li></ul></div><h3>Then: be honest about severity. Stop calling everything critical.</h3><div class="prose"><ul><li>Use the same labels every time. Don’t let “critical” mean four different things across four tickets.</li><li>Test the actual user path, not just the component in isolation.</li><li>Ask: can the user finish the task with their AT? Yes, no, or with help?</li><li>Note the page or workflow. A blocker on checkout outweighs one on a footer link.</li><li>Resist the temptation to mark everything “high”.</li></ul></div><h3>Last: fix in this order. Effort breaks ties, not impact.</h3><div class="prose"><ol><li>Blockers on critical paths</li><li>Blockers on secondary paths</li><li>Barriers and slowdowns</li><li>Friction and quality issues</li><li>Polish / best practice</li></ol></div><p>A cheap polish fix doesn’t bump an expensive blocker. Order is about impact.</p><h3>Exercise 5: two error messages look identical. One passes.</h3><pre><code>// Version A
+&lt;input id="email"&gt;
+&lt;span class="err"&gt;
+  Invalid email
+&lt;/span&gt;
+
+// Version B
+&lt;input id="email"
+       aria-invalid="true"
+       aria-describedby="email-err"&gt;
+&lt;span id="email-err"&gt;
+  Invalid email
+&lt;/span&gt;</code></pre><p>Both render the same error visually. What’s the difference for a screen reader user?</p><p>A fails 1.3.1 and 3.3.1: the error isn’t programmatically associated. B passes both because aria-describedby links them.</p>
+</section>
+<section aria-labelledby="reports">
+<h2 id="reports">What to look for in any audit report</h2>
+<p>Two clean buckets, not one mixed list.</p><div class="prose"><ul><li>Two sections, headed clearly: “WCAG failures” and “Best practice recommendations”.</li><li>Every failure cites an SC, a technique, and a severity. No exceptions.</li><li>Best practice items are labeled as such. They don’t get severity ratings that imply conformance impact.</li><li>Sorted by user impact, not by issue count or page order. Lead with what blocks people.</li></ul></div>
+</section>
+<section aria-labelledby="done">
+<h2 id="done">What “done” should mean on every ticket</h2>
+<p>A real user could finish the task. Not just a passing scanner.</p><div class="prose"><ul><li>Every ticket carries a WCAG SC reference and a severity tier. Not just an “a11y” tag.</li><li>Linter warnings and WCAG failures overlap. They are not the same thing.</li><li>Pair every fix with assistive tech testing in the same ticket. Then it’s done.</li><li>Push back on “can we batch all the a11y stuff next quarter?” Separate blockers from polish, ship blockers now.</li></ul></div>
+</section>
+<section aria-labelledby="spec">
+<h2 id="spec">Catch it in the spec, not the QA report</h2>
+<p>By the time it’s a ticket, it’s already cost more than it had to.</p><div class="prose"><ul><li>Hit area, focus order, and visible focus belong in the spec. Don’t wait for testing.</li><li>Annotate components for keyboard interaction patterns up front. ARIA APG is the reference.</li><li>Color contrast is a floor, not a ceiling. 4.5:1 normal, 3:1 large. Hit it before review.</li><li>Plain language and clear labels are easier to add now than retrofit later.</li></ul></div>
+</section>
+<section aria-labelledby="pushback">
+<h2 id="pushback">Pushback you’ll hear, and what to say back</h2>
+<h3>“But the dashboard says 47 issues.”</h3><p>Dashboards count items. Users count blocked tasks. We’re going to fix the ones that block tasks first.</p><h3>“Easy wins build momentum.”</h3><p>Momentum on what? If we close 30 cosmetic tickets and a screen reader user still can’t log in, that’s false momentum.</p><h3>“We don’t have time for a full audit before the deadline.”</h3><p>We don’t need a full audit. We need the SC failures on the critical paths. That’s a much smaller list.</p><h3>“Best practices are still important.”</h3><p>They are. They’re scheduled after the failures. Both get done. Order matters.</p>
+</section>
+<section aria-labelledby="habits">
+<h2 id="habits">Three habits that keep this going</h2>
+<p>Small additions to whatever process you already have.</p><div class="prose"><ol><li><strong>Tag every ticket:</strong> WCAG SC reference and severity tier. No new tooling required, just convention.</li><li><strong>Two-bucket reports:</strong> audits and dashboards always separate failures from best practice items.</li><li><strong>Critical-path test:</strong> before each release, run the top user paths with keyboard and screen reader.</li></ol></div>
+</section>
+<section aria-labelledby="leave">
+<h2 id="leave">What I want you to leave with</h2>
+<p>Access before polish. Find the failure. Test the impact. Fix the blockers. Then do the rest.</p><p>One question I want you to sit with: what were you about to fix this week, and is it actually a failure?</p>
+</section>
+<section aria-labelledby="sources">
+<h2 id="sources">Sources used in this talk</h2>
+<div class="prose"><ul><li><a class="solo" href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a></li><li><a class="solo" href="https://www.w3.org/WAI/WCAG21/Understanding/">Understanding WCAG 2.1</a></li><li><a class="solo" href="https://www.w3.org/WAI/WCAG21/Techniques/">WCAG Techniques and Failures</a></li><li><a class="solo" href="https://www.w3.org/WAI/ARIA/apg/">ARIA Authoring Practices Guide (APG)</a></li><li><a class="solo" href="https://www.w3.org/TR/wai-aria-1.2/">WAI-ARIA 1.2 Specification</a></li><li><a class="solo" href="https://developer.mozilla.org/docs/Web/Accessibility">MDN Web Docs on accessibility</a></li></ul></div>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Contact and profiles">
+<ul>
+<li><a class="solo" href="request.html">Request a quick accessibility check</a></li>
+<li><a class="solo" href="contact.html">Contact me</a></li>
+<li><a class="solo" href="accessibility.html">Accessibility statement</a></li>
+<li><a class="solo" href="terms.html">Terms of service</a></li>
+<li><a class="solo" href="privacy.html">Privacy policy</a></li>
+<li><a class="solo" href="https://www.linkedin.com/in/lisan-hasnain-2b9667194/">Lisan Hasnain on LinkedIn</a></li>
+<li><a class="solo" href="https://github.com/lisan-hasnain-786">Lisan Hasnain on GitHub</a></li>
+</ul>
+</nav>
+<p>The dots at the top of each page spell its name in braille. Found an accessibility problem on this site? <a href="contact.html">Tell me about it on the contact page</a>.</p>
+<p><a class="to-top" href="#top">Back to top</a></p>
+</div>
+</footer>
+</body>
+</html>

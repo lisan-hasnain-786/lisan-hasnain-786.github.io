@@ -203,6 +203,10 @@ p { margin: 0 0 1rem; }
   .site-header a, .site-footer a, .lede, .site-footer p { color: #000; }
 }
 
+/* Code samples wrap, so they reflow at 320 pixels without sideways scrolling. */
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.75rem 1rem; margin: 0 0 1rem; max-width: 42rem; font-size: 1rem; line-height: 1.5; }
+.prose ol { max-width: 32em; }
+
 /* Works cited: hanging indent, long addresses wrap */
 .cited { list-style: none; padding: 0; }
 .cited li { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; margin-bottom: .75em; }

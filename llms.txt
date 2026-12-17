@@ -7,6 +7,7 @@
 
 - [Home](https://lisanhasnain.com/)
 - [Experience](https://lisanhasnain.com/experience.html)
+- [Resume](https://lisanhasnain.com/resume.html)
 - [Course certificates](https://lisanhasnain.com/certificates.html)
 - [Education](https://lisanhasnain.com/education.html)
 - [Projects](https://lisanhasnain.com/projects.html)
@@ -19,6 +20,7 @@
 - [Terms of service](https://lisanhasnain.com/terms.html)
 - [Privacy policy](https://lisanhasnain.com/privacy.html)
 - [Citations](https://lisanhasnain.com/citations.html)
+- [Talk handout: Don’t Sweat the Small Stuff](https://lisanhasnain.com/talk-wcag-failures-first.html)
 
 ## Profiles
 
