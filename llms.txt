@@ -20,7 +20,6 @@
 - [Terms of service](https://lisanhasnain.com/terms.html)
 - [Privacy policy](https://lisanhasnain.com/privacy.html)
 - [Citations](https://lisanhasnain.com/citations.html)
-- [Talk handout: Don’t Sweat the Small Stuff](https://lisanhasnain.com/talk-wcag-failures-first.html)
 
 ## Profiles
 
