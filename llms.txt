@@ -7,6 +7,7 @@
 
 - [Home](https://lisanhasnain.com/)
 - [Experience](https://lisanhasnain.com/experience.html)
+- [Course certificates](https://lisanhasnain.com/certificates.html)
 - [Education](https://lisanhasnain.com/education.html)
 - [Projects](https://lisanhasnain.com/projects.html)
 - [Speaking](https://lisanhasnain.com/speaking.html)
