@@ -55,7 +55,8 @@
     if (!link) return;
     event.preventDefault();
     window.scrollTo(0, 0);
-    document.querySelector("a.skip").focus({ preventScroll: true });
+    // A short pause: VoiceOver can miss a focus move made while it is still handling the key press.
+    setTimeout(function () { document.querySelector("a.skip").focus({ preventScroll: true }); }, 150);
   });
 
   system.addEventListener("change", sync);
